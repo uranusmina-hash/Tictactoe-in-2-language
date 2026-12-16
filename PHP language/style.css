@@ -1,0 +1,163 @@
+/*
+  File: style.css
+  Purpose: The neon look of the Tic Tac Toe game: colors, layout, buttons, and glow effects.
+*/
+
+/* Neon colors are stored as variables so they can be changed in one place */
+:root {
+  --bg: #0b0820;
+  --panel: #15113a;
+  --cell: #0f0b2e;
+  --line: #3b2f8f;
+  --x: #ff2e93;
+  --o: #27e6ff;
+  --win: #fff35c;
+  --text: #e9e6ff;
+  --board: min(92vw, 420px);
+}
+
+/* Include borders and padding in each element's width and height */
+* {
+  box-sizing: border-box;
+}
+
+/* Center the game on the screen and draw the dark background glow */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top, #1d1650, var(--bg) 60%);
+  color: var(--text);
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+}
+
+/* The game column has the same width as the board */
+main {
+  width: var(--board);
+  text-align: center;
+  padding: 16px 0;
+}
+
+/* The glowing title */
+h1 {
+  margin: 0 0 12px;
+  font-size: 1.6rem;
+  color: var(--o);
+  text-shadow: 0 0 8px var(--o), 0 0 18px var(--o);
+}
+
+/* A row of option buttons that wraps onto the next line on small screens */
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+/* Rounded option buttons for the mode and grid size */
+.chip {
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* Option buttons glow when they are the active choice */
+.chip.active {
+  border-color: var(--o);
+  color: var(--o);
+  box-shadow: 0 0 10px var(--o);
+}
+
+/* The small line that says how many marks are needed to win */
+#rule {
+  margin: 4px 0;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+/* The turn or result message, with a minimum height so the board does not jump */
+#status {
+  font-size: 1.15rem;
+  margin: 8px 0 14px;
+  min-height: 1.5em;
+}
+
+/* The number of columns comes from the --size variable printed by PHP */
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--size), 1fr);
+  gap: 4px;
+  width: var(--board);
+  padding: 6px;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 0 18px rgba(80, 60, 255, 0.45);
+}
+
+/* Each cell is a square, and its mark size shrinks as the grid gets bigger */
+.cell {
+  aspect-ratio: 1;
+  padding: 0;
+  font-weight: 700;
+  font-size: calc(var(--board) / var(--size) * 0.6);
+  line-height: 1;
+  background: var(--cell);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  cursor: pointer;
+  opacity: 1;
+}
+
+/* Taken cells and cells after the game ends do not look clickable */
+.cell:disabled {
+  cursor: default;
+}
+
+/* data-mark is printed by PHP, so X and O get their own glow */
+.cell[data-mark="X"] {
+  color: var(--x);
+  text-shadow: 0 0 6px var(--x), 0 0 16px var(--x);
+}
+
+.cell[data-mark="O"] {
+  color: var(--o);
+  text-shadow: 0 0 6px var(--o), 0 0 16px var(--o);
+}
+
+/* The win class marks the cells that made the winning line */
+.cell.win {
+  border-color: var(--win);
+  box-shadow: 0 0 12px var(--win), inset 0 0 8px var(--win);
+}
+
+/* The score row spreads X, Draws, and O across the width */
+.scores {
+  display: flex;
+  justify-content: space-around;
+  margin: 16px 0;
+}
+
+/* The score numbers are slightly larger than their labels */
+.scores b {
+  font-size: 1.2rem;
+}
+
+/* The glowing New game button */
+.reset {
+  padding: 10px 22px;
+  font-size: 1rem;
+  color: var(--bg);
+  background: var(--o);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 0 12px var(--o);
+}
