@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!--
+  File: index.html
+  Purpose: The page structure for the neon Tic Tac Toe game.
+  The look is in style.css and the game logic is in script.js.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Makes the page fit the screen width on phones -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tic Tac Toe Neon</title>
+<!-- Load the neon styling from the separate CSS file -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Tic Tac Toe</h1>
+
+<!-- Buttons to choose between two players and playing against the computer -->
+<div class="options" id="modeOptions">
+<button class="chip" id="modeTwo">2 Players</button>
+<button class="chip" id="modeComputer">vs Computer</button>
+</div>
+
+<!-- JavaScript adds one button here for each grid size (3x3, 6x6, 9x9, 11x11) -->
+<div class="options" id="sizeOptions"></div>
+
+<!-- Shows how many marks in a row are needed to win -->
+<p id="rule"></p>
+
+<!-- Shows whose turn it is, or the result of the game -->
+<p id="status"></p>
+
+<!-- JavaScript builds the cell buttons inside this empty div -->
+<div class="board" id="board"></div>
+
+<!-- The score counters for X, draws, and O -->
+<div class="scores">
+<span>X: <b id="scoreX">0</b></span>
+<span>Draws: <b id="scoreDraw">0</b></span>
+<span>O: <b id="scoreO">0</b></span>
+</div>
+
+<!-- Clears the board and starts a new round, keeping the scores -->
+<button class="reset" id="newGame">New game</button>
+</main>
+
+<!-- Load the game logic last so the elements above already exist -->
+<script src="script.js"></script>
+</body>
+</html>
